@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://www.gohub.com/sitemap.xml
+Sitemap: https://www.norexus.com/sitemap.xml

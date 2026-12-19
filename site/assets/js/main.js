@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GoHUB — Interactions (vanilla JS, aucune dépendance)
+   NOREXUS — Interactions (vanilla JS, aucune dépendance)
    ========================================================================== */
 (function () {
   "use strict";
@@ -220,7 +220,7 @@
           if (mailto) {
             var lien = doc.createElement("a");
             lien.href = mailto;
-            lien.textContent = "Écrire directement à contact@gohub.com";
+            lien.textContent = "Écrire directement à contact@norexus.com";
             failure.appendChild(lien);
           }
           failure.classList.add("is-visible");
@@ -253,12 +253,12 @@
             rearm();
           } else {
             var message = (res.charge && res.charge.error) || "L'envoi n'a pas abouti.";
-            showError(message, "mailto:contact@gohub.com?subject=" + encodeURIComponent("Demande depuis le site GoHUB"));
+            showError(message, "mailto:contact@norexus.com?subject=" + encodeURIComponent("Demande depuis le site NOREXUS"));
           }
         })
         .catch(function () {
           showError("Envoi impossible depuis cette page.",
-                    "mailto:contact@gohub.com?subject=" + encodeURIComponent("Demande depuis le site GoHUB"));
+                    "mailto:contact@norexus.com?subject=" + encodeURIComponent("Demande depuis le site NOREXUS"));
         });
     });
   });
@@ -377,10 +377,10 @@ document.querySelectorAll(".team-modal").forEach(function (d) {
   d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
 });
 
-// Load the GoHUB assistant widget (FAQ + optional AI) without hard-coding page depth.
+// Load the NOREXUS assistant widget (FAQ + optional AI) without hard-coding page depth.
 (function () {
   try {
-    if (window.__GOHUB_ASSISTANT__ || document.querySelector(".gh-assistant")) return;
+    if (window.__NOREXUS_ASSISTANT__ || document.querySelector(".gh-assistant")) return;
     var self = document.currentScript;
     if (!self) return;
     var s = document.createElement("script");

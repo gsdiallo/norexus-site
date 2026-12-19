@@ -1,9 +1,9 @@
-# Site GoHUB
+# Site NOREXUS
 
-Site institutionnel du cabinet **GoHUB** — conseil en stratégie, gouvernance et performance des organisations, à Dakar (Sénégal).
+Site institutionnel du cabinet **NOREXUS** — conseil en stratégie, gouvernance et performance des organisations, à Dakar (Sénégal).
 
-Adresse de prévisualisation : **https://gsdiallo.github.io/gohub-site/**
-Domaine de destination : `www.gohub.com`
+Adresse de prévisualisation : **https://gsdiallo.github.io/norexus-site/**
+Domaine de destination : `www.norexus.com`
 
 ## Ce que contient ce dépôt
 
@@ -56,4 +56,4 @@ site/                 Le site, prêt à être publié
 
 - Site statique généré, publié automatiquement par GitHub Pages à chaque mise à jour. La version anglaise est conservée telle quelle et n'est pas régénérée.
 - Images en WebP, polices auto-hébergées, aucune dépendance externe.
-- Contact : `gsdiallo@gohub.com` · +221 33 801 7178
+- Contact : `gsdiallo@norexus.com` · +221 33 801 7178

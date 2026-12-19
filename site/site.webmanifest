@@ -1,12 +1,12 @@
 {
-  "name": "GoHUB — Conseil & transformation",
-  "short_name": "GoHUB",
+  "name": "NOREXUS — Conseil & transformation",
+  "short_name": "NOREXUS",
   "description": "Cabinet de conseil à Dakar : gouvernance, financement et preuve pour les organisations africaines.",
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#EAF2FA",
-  "theme_color": "#0F172A",
+  "background_color": "#f1ece1",
+  "theme_color": "#082f50",
   "icons": [
     { "src": "/assets/img/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/assets/img/favicon-180.png", "sizes": "180x180", "type": "image/png" }

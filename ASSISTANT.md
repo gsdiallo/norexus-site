@@ -1,4 +1,4 @@
-# GoHUB Virtual Executive Assistant — FAQ + AI
+# NOREXUS Virtual Executive Assistant — FAQ + AI
 
 The Virtual Executive Assistant is a floating widget loaded on every page. She is shown full-body with a transparent background and switches pose with her state (standing, walking, writing, reading, answering, sitting). It always works in **FAQ mode**. If an AI endpoint is configured, it tries AI first and falls back to the FAQ.
 
@@ -12,7 +12,7 @@ The Virtual Executive Assistant is a floating widget loaded on every page. She i
 
 ## Local preview
 
-From `Mon Site GoHUB`:
+From `Mon Site NOREXUS`:
 
 ```powershell
 $env:PORT = "8100"
@@ -45,7 +45,7 @@ Any OpenAI-compatible endpoint works (Azure OpenAI gateway, OpenRouter, a self-h
 Netlify deploy:
 
 ```powershell
-cd "Mon Site GoHUB"
+cd "Mon Site NOREXUS"
 netlify deploy --prod
 ```
 
@@ -53,7 +53,7 @@ The widget tries `/api/chat` first, then `/.netlify/functions/chat`. On Netlify 
 
 ## Guardrails
 
-- System prompt restricts the model to GoHUB facts, forbids invented prices/clients/results and legal advice.
+- System prompt restricts the model to NOREXUS facts, forbids invented prices/clients/results and legal advice.
 - History is capped at 8 messages; answers at ~420 tokens.
 - No chat content is stored by the widget or the proxy.
 - FAQ answers are deterministic and link to the relevant page.

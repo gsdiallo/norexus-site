@@ -1,7 +1,7 @@
-﻿/* GoHUB assistant — FAQ + optional AI. No API key is ever stored here. */
+﻿/* NOREXUS assistant — FAQ + optional AI. No API key is ever stored here. */
 (function () {
-  if (window.__GOHUB_ASSISTANT__) return;
-  window.__GOHUB_ASSISTANT__ = true;
+  if (window.__NOREXUS_ASSISTANT__) return;
+  window.__NOREXUS_ASSISTANT__ = true;
 
   var LANG = (document.documentElement.lang || "fr").toLowerCase().indexOf("en") === 0 ? "en" : "fr";
   var SCRIPT = document.currentScript;
@@ -12,7 +12,7 @@
   var T = {
     fr: {
       title: "Raby",
-      sub: "Assistante virtuelle · GoHUB",
+      sub: "Assistante virtuelle · NOREXUS",
       launcher: "Moi c'est Raby — une question ?",
       intro: "Une question ?",
       introCta: "Demandez à Raby",
@@ -34,13 +34,13 @@
     },
     en: {
       title: "Executive Assistant",
-      sub: "Virtual assistant · GoHUB",
+      sub: "Virtual assistant · NOREXUS",
       launcher: "I am Raby — any questions?",
       intro: "A question?",
       introCta: "Ask Raby",
-      open: "Open GoHUB’s Virtual Executive Assistant",
+      open: "Open NOREXUS’s Virtual Executive Assistant",
       close: "Close",
-      greeting: "<p><strong>Hello, I’m GoHUB’s Virtual Executive Assistant.</strong></p><p>I answer questions about our services, methods, flash diagnostic, timelines, coverage and contact. I can also point you to the right page.</p>",
+      greeting: "<p><strong>Hello, I’m NOREXUS’s Virtual Executive Assistant.</strong></p><p>I answer questions about our services, methods, flash diagnostic, timelines, coverage and contact. I can also point you to the right page.</p>",
       placeholder: "Ask your question…",
       send: "Send",
       note: "Indicative answers. Do not share sensitive data. For a commitment, write to us.",
@@ -104,8 +104,8 @@
       id: "services",
       kw: ["service", "services", "offre", "offres", "catalogue", "expertise", "faites-vous", "what do you do", "offer", "expertise"],
       a: {
-        fr: "GoHUB intervient sur quatre familles : stratégie et organisation, gouvernance, financement, et preuve/pilotage. Le catalogue couvre neuf services, du conseil en stratégie au manuel de procédures, en passant par la réorganisation, les RH, le suivi-évaluation et la gestion de projet.",
-        en: "GoHUB works across four families: strategy and organisation, governance, funding, and proof/steering. The catalogue covers nine services, from strategy consulting to the procedures manual, including reorganisation, HR, monitoring and evaluation, and project management."
+        fr: "NOREXUS intervient sur quatre familles : stratégie et organisation, gouvernance, financement, et preuve/pilotage. Le catalogue couvre neuf services, du conseil en stratégie au manuel de procédures, en passant par la réorganisation, les RH, le suivi-évaluation et la gestion de projet.",
+        en: "NOREXUS works across four families: strategy and organisation, governance, funding, and proof/steering. The catalogue covers nine services, from strategy consulting to the procedures manual, including reorganisation, HR, monitoring and evaluation, and project management."
       },
       links: {
         fr: [["services/index.html", "Voir les services"], ["methodes/index.html", "Voir les méthodes"]],
@@ -236,8 +236,8 @@
       id: "contact",
       kw: ["contact", "email", "e-mail", "telephone", "téléphone", "whatsapp", "adresse", "joindre", "appeler", "phone", "address", "reach"],
       a: {
-        fr: "Écrivez à gsdiallo@gsd-hub.com ou appelez le +221 33 801 7178. WhatsApp : +221 77 204 3939. Le cabinet est à Dakar, sur rendez-vous. Nous répondons sous deux jours ouvrés.",
-        en: "Write to gsdiallo@gsd-hub.com or call +221 33 801 7178. WhatsApp: +221 77 204 3939. The firm is in Dakar, by appointment. We reply within two working days."
+        fr: "Écrivez à gsdiallo@norexus.com ou appelez le +221 33 801 7178. WhatsApp : +221 77 204 3939. Le cabinet est à Dakar, sur rendez-vous. Nous répondons sous deux jours ouvrés.",
+        en: "Write to gsdiallo@norexus.com or call +221 33 801 7178. WhatsApp: +221 77 204 3939. The firm is in Dakar, by appointment. We reply within two working days."
       },
       links: {
         fr: [["contact.html", "Page contact"]],
@@ -332,8 +332,8 @@
       id: "assistant",
       kw: ["assistante", "assistant", "assistante de direction", "avatar", "qui es-tu", "qui etes-vous", "who are you", "what are you"],
       a: {
-        fr: "Je suis Raby, l’assistante virtuelle du cabinet GoHUB. Je réponds à partir du contenu du site et, lorsque l’IA est activée, je peux reformuler et préciser. Pour un avis ferme, le cabinet reste la seule source.",
-        en: "I am GoHUB’s Virtual Executive Assistant. I answer from the site content and, when AI is enabled, I can rephrase and add detail. For a firm opinion, the firm remains the only source."
+        fr: "Je suis Raby, l’assistante virtuelle du cabinet NOREXUS. Je réponds à partir du contenu du site et, lorsque l’IA est activée, je peux reformuler et préciser. Pour un avis ferme, le cabinet reste la seule source.",
+        en: "I am NOREXUS’s Virtual Executive Assistant. I answer from the site content and, when AI is enabled, I can rephrase and add detail. For a firm opinion, the firm remains the only source."
       },
       links: {
         fr: [["contact.html", "Parler au cabinet"]],
@@ -374,7 +374,7 @@
   var DF = {};
   function buildIndex() {
     INDEX = [];
-    var base = (window.GOHUB_KB || []).filter(function (e) {
+    var base = (window.NOREXUS_KB || []).filter(function (e) {
       return (e.lang || "fr") === LANG;
     }).map(function (e) {
       return {
@@ -475,7 +475,7 @@
     [/gouvernance|conseil d.administration|statuts|instances|administrateur/, ["gouvernance"]],
     [/methode|methodologie|cap 90|cockpit|\bpreuve\b|localisation ready|dernier kilometre|approche|demarche/, ["methode"]],
     [/qui es-tu|raby|assistante|robot|\bbot\b|intelligence artificielle/, ["assistante"]],
-    [/qui etes-vous|presentation|c.est quoi gohub|que faites-vous|votre metier/, ["presentation"]],
+    [/qui etes-vous|presentation|c.est quoi norexus|que faites-vous|votre metier/, ["presentation"]],
     [/service|offre|prestation|expertise|catalogue|que proposez/, ["services"]],
     [/navigation|plan du site|rubrique|\bsite\b/, ["site"]]
   ];
@@ -576,7 +576,7 @@
       var tirs = [];
       for (var i = 0; i < ROUTES.length; i++) if (ROUTES[i][0].test(plat)) tirs.push(i + ":" + ROUTES[i][1].join("/"));
       var ids = INDEX.map(function (e) { return e.id; }).filter(function (id) { return /suivi|reorg/.test(id); });
-      return { plat: plat, routes: tirs, ids: ids, index: INDEX.length, kb: (window.GOHUB_KB || []).length,
+      return { plat: plat, routes: tirs, ids: ids, index: INDEX.length, kb: (window.NOREXUS_KB || []).length,
                echantillon: INDEX.slice(0, 8).map(function (e) { return e.id; }),
                pages: INDEX.filter(function (e) { return e.id.indexOf("page:") === 0; }).length };
     };
@@ -588,7 +588,7 @@
 
   var state = { history: [], busy: false, opened: false };
   var endpoints = [];
-  if (window.GOHUB_ASSISTANT_ENDPOINT) endpoints.push(window.GOHUB_ASSISTANT_ENDPOINT);
+  if (window.NOREXUS_ASSISTANT_ENDPOINT) endpoints.push(window.NOREXUS_ASSISTANT_ENDPOINT);
   endpoints.push("/api/chat", "/.netlify/functions/chat");
   endpoints = endpoints.filter(function (v, i, a) { return v && a.indexOf(v) === i; });
 
@@ -690,9 +690,9 @@
     setTimeout(settleFigure, 900);
   }
 
-  var INTRO_MS = Number(window.GOHUB_ASSISTANT_INTRO_MS) > 0 ? Number(window.GOHUB_ASSISTANT_INTRO_MS) : 9000;
+  var INTRO_MS = Number(window.NOREXUS_ASSISTANT_INTRO_MS) > 0 ? Number(window.NOREXUS_ASSISTANT_INTRO_MS) : 9000;
   var introTimer = null;
-  var REST_MS = Number(window.GOHUB_ASSISTANT_REST_MS) > 0 ? Number(window.GOHUB_ASSISTANT_REST_MS) : 30000;
+  var REST_MS = Number(window.NOREXUS_ASSISTANT_REST_MS) > 0 ? Number(window.NOREXUS_ASSISTANT_REST_MS) : 30000;
   var restTimer = null;
   var REST_LABEL = LANG === "en" ? " (resting)" : " (en veille)";
   function scheduleRest() {
@@ -885,7 +885,7 @@
   }, 3000);
 
   /* Assistante deplacable : glisser-deposer, position memorisee, panneau qui suit */
-  var POS_KEY = "gohub.assistant.pos";
+  var POS_KEY = "norexus.assistant.pos";
   var dragging = false, dragMoved = false, startX = 0, startY = 0, originX = 0, originY = 0, suppressClick = false;
 
   function clampNum(v, min, max) { return Math.min(Math.max(v, min), max); }
