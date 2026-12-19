@@ -1,6 +1,6 @@
 <?php
 /**
- * GoHUB — réception du formulaire de contact.
+ * NOREXUS — réception du formulaire de contact.
  *
  * À déposer à la racine du site, à côté de index.html (hébergement PHP : OVH, cPanel…).
  * Fonctionne sans dépendance. Le formulaire envoie ces champs :
@@ -12,10 +12,10 @@
 declare(strict_types=1);
 
 // ---------------------------------------------------------------- réglages
-const DESTINATAIRE   = 'contact@gohub.com';       // boîte à créer sur le domaine
-const EXPEDITEUR     = 'no-reply@gohub.com';      // doit exister sur le domaine (anti-spam)
-const COPIE_SILENCIEUSE = '';                     // ex. 'gsdiallo@gohub.com' pour un double envoi
-const SUJET_PREFIXE  = '[Site GoHUB]';
+const DESTINATAIRE   = 'contact@norexus.com';       // boîte à créer sur le domaine
+const EXPEDITEUR     = 'no-reply@norexus.com';      // doit exister sur le domaine (anti-spam)
+const COPIE_SILENCIEUSE = '';                     // ex. 'gsdiallo@norexus.com' pour un double envoi
+const SUJET_PREFIXE  = '[Site NOREXUS]';
 const JOURNAL        = __DIR__ . '/envoi.log';    // journal local facultatif (à protéger)
 
 header('Content-Type: application/json; charset=utf-8');
@@ -68,7 +68,7 @@ if ($erreurs) {
 
 // ------------------------------------------------------------ anti-flood simple
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-$cleFlood = sys_get_temp_dir() . '/gohub_form_' . md5($ip);
+$cleFlood = sys_get_temp_dir() . '/norexus_form_' . md5($ip);
 if (is_file($cleFlood) && (time() - (int) filemtime($cleFlood)) < 20) {
     repondre(['ok' => false, 'error' => 'Merci de patienter quelques secondes avant de renvoyer.'], 429);
 }
@@ -96,12 +96,12 @@ $lignes = [
 $corps = implode("\r\n", $lignes);
 
 $entetes = [
-    'From: GoHUB <' . EXPEDITEUR . '>',
+    'From: NOREXUS <' . EXPEDITEUR . '>',
     'Reply-To: ' . mb_encode_mimeheader($nom, 'UTF-8') . ' <' . $email . '>',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
     'MIME-Version: 1.0',
-    'X-Mailer: gohub-site',
+    'X-Mailer: norexus-site',
 ];
 if (COPIE_SILENCIEUSE !== '') {
     $entetes[] = 'Bcc: ' . COPIE_SILENCIEUSE;
