@@ -3215,6 +3215,11 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .mega__arrow { width: 12px; height: 12px; flex: none; margin-top: 3px; color: var(--ochre-deep); }
 .mega__lead { margin: 0; font-size: .79rem; line-height: 1.5; color: var(--muted); }
 
+/* pont de survol : comble l'écart entre le lien de nav et le panneau (sinon le :hover se perd au passage) */
+@media (hover: hover) {
+  .nav--mega .nav__item.has-panel { padding-bottom: 22px; margin-bottom: -22px; }
+}
+
 /* correctifs de spécificité : .nav__panel span écrasait .mega__dot */
 .nav--mega .mega span.mega__dot { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 0; line-height: 0; padding: 0; }
 .nav--mega .mega .mega__dot--navy { background: var(--ink); color: var(--sand); }
