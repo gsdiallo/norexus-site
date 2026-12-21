@@ -3141,7 +3141,7 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 /* ===== v7.3 — Hero façon Egon Zehnder : photo qui se fond dans l'ivoire, contenu centré, film conservé ===== */
 .hero--ez { display:block; background:var(--sand); color:var(--ink); padding: clamp(300px, 39vw, 500px) 0 clamp(44px, 6vw, 78px); min-height:0; }
 .hero--ez .hero__bg { position:absolute; top:0; left:0; bottom:auto; width:100%; height: clamp(360px, 42vw, 560px); object-fit:cover; object-position:center 42%; z-index:-2; }
-.hero--ez::before { content:""; position:absolute; left:0; right:0; top:0; height: clamp(360px, 42vw, 560px); background: linear-gradient(180deg, rgba(8,47,80,.52) 0%, rgba(8,47,80,.34) 30%, rgba(8,47,80,.10) 54%, rgba(247,245,239,.50) 74%, rgba(247,245,239,.94) 92%, var(--sand) 100%); z-index:-1; pointer-events:none; }
+.hero--ez::before { content:""; position:absolute; left:0; right:0; top:0; height: clamp(360px, 42vw, 560px); background: linear-gradient(180deg, rgba(8,47,80,.44) 0%, rgba(8,47,80,.28) 28%, rgba(8,47,80,.05) 48%, rgba(247,245,239,0) 60%, rgba(247,245,239,.14) 72%, rgba(247,245,239,.46) 86%, rgba(247,245,239,.88) 96%, var(--sand) 100%); z-index:-1; pointer-events:none; }
 .hero--ez .hero__grid { display:flex; flex-direction:column; align-items:center; gap:0; }
 .hero--ez .hero__copy { max-width:1040px; margin:0 auto; text-align:center; }
 .hero--ez .hero__chip { display:inline-block; margin:0 0 24px; padding:7px 14px; background:rgba(247,245,239,.74); border:1px solid rgba(247,245,239,.55); border-radius:3px; font-family:var(--font-sans); font-size:.72rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--ink); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
