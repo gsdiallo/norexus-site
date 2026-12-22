@@ -3328,3 +3328,8 @@ h2 { line-height: 1.06; }
   .board__col + .board__col { border-top: 0; padding-top: 26px; margin-top: 22px; }
   .board__col + .board__col::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: repeating-linear-gradient(90deg, rgba(23, 62, 96, .38) 0 8px, transparent 8px 15px); }
 }
+
+/* v8.5 - tableau de post-its : reduction desktop (~40%) */
+@media (min-width: 961px) {
+  .domaine-board { zoom: 0.6; }
+}
