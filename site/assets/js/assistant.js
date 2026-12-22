@@ -150,10 +150,10 @@
     },
     {
       id: "zones",
-      kw: ["zone", "zones", "pays", "au senegal", "au sénégal", "afrique de l ouest", "etranger", "étranger", "hors du senegal", "hors du sénégal", "ou etes", "où êtes", "intervenez", "outside senegal", "where are you", "do you work outside", "abroad", "country"],
+      kw: ["zone", "zones", "pays", "au senegal", "au sénégal", "afrique de l ouest", "etranger", "étranger", "hors du senegal", "hors du sénégal", "ou etes", "où êtes", "intervenez", "outside senegal", "where are you", "do you work outside", "abroad", "country", "bissau", "guinée-bissau", "guinee-bissau"],
       a: {
-        fr: "Nous intervenons prioritairement au Sénégal, en Gambie et en Guinée-Bissau, depuis notre base de Dakar ; les missions se déroulent sur site. Une extension vers les pays voisins est envisagée à court terme, au rythme des demandes.",
-        en: "We work primarily in Senegal, The Gambia and Guinea-Bissau. The firm is based in Dakar; assignments are delivered on site with a single point of contact in Dakar. An extension to neighbouring countries is planned in the near term, as demand arises."
+        fr: "Le cabinet est basé à Dakar. Notre périmètre 2027-2029 se construit pays par pays : le Sénégal et la Guinée-Bissau en 2027, la Côte d'Ivoire en 2028, le Bénin et le Togo en 2029 ; puis la Guinée, la Mauritanie et la Gambie selon les opportunités et les alliances. Voir la carte des pays pour le détail.",
+        en: "The firm is based in Dakar. Our 2027-2029 footprint is built country by country: Senegal and Guinea-Bissau in 2027, Côte d'Ivoire in 2028, Benin and Togo in 2029; then Guinea, Mauritania and The Gambia through opportunities and local alliances. See the country map for details."
       },
       links: {
         fr: [["index.html#zone", "Voir la carte des pays"], ["contact.html", "Parler de votre zone"]],

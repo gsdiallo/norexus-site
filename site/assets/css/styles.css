@@ -3356,7 +3356,7 @@ h2 { line-height: 1.06; }
   line-height: 1.45;
   color: var(--muted);
 }
-.zone__legend strong { font-weight: 600; color: var(--ink); }
+.zone__legend strong { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .zone__swatch {
   flex: 0 0 14px;
   width: 14px;
