@@ -3287,3 +3287,18 @@ h2 { line-height: 1.06; }
 .hero--ez h1 { font-family: var(--font-editorial); font-weight: 600; letter-spacing: -0.008em; font-size: clamp(2.9rem, 6.4vw, 5.45rem); line-height: 1.0; }
 .hero--ez h1 em { font-family: var(--font-editorial); font-style: italic; font-weight: 600; }
 @media (max-width: 760px) { .hero--ez h1 { font-size: clamp(2.45rem, 10.5vw, 3.3rem); } }
+
+/* ===== v8.2 — Hero d'accueil scindé : texte à gauche, film à droite (>= 1025px) ===== */
+@media (min-width: 1025px) {
+  .hero--ez { padding: clamp(56px, 6vw, 92px) 0 clamp(48px, 5vw, 76px); }
+  .hero--ez .hero__grid { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.93fr); align-items: center; gap: clamp(28px, 3.4vw, 48px); }
+  .hero--ez .hero__copy { max-width: 600px; margin: 0; text-align: left; }
+  .hero--ez .hero__chip { margin: 0 0 20px; }
+  .hero--ez h1 { margin: 0 0 24px; font-size: clamp(2.35rem, 3.95vw, 3.6rem); line-height: 1.02; letter-spacing: -0.008em; }
+  .hero--ez .hero__cta { justify-content: flex-start; margin: 0 0 26px; gap: 12px; }
+  .hero--ez .hero__sub { max-width: 56ch; margin: 0 0 14px; font-size: clamp(1rem, 1.08vw, 1.12rem); line-height: 1.6; }
+  .hero--ez .hero__micro { justify-content: flex-start; align-items: flex-start; margin-top: 10px; font-size: 0.78rem; line-height: 1.45; text-align: left; }
+  .hero--ez .hero__micro svg { flex: none; margin-top: 2px; }
+  .hero--ez .hero__visual { width: 100%; margin: 0; }
+  .hero--ez .hero-film__cap { padding: 0 4px; }
+}
