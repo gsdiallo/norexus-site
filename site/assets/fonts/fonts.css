@@ -11,3 +11,7 @@
 /* NOREXUS charte v5.0 — Cormorant Garamond (grands titres editoriaux) */
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/CormorantGaramond-SemiBold.woff2') format('woff2'); }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap; src: url('../fonts/CormorantGaramond-SemiBoldItalic.woff2') format('woff2'); }
+
+/* NOREXUS v8.4 - Kalam (ecriture manuscrite du tableau de post-its) - OFL */
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/Kalam-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/Kalam-Bold.woff2') format('woff2'); }
