@@ -3333,3 +3333,8 @@ h2 { line-height: 1.06; }
 @media (min-width: 961px) {
   .domaine-board { zoom: 0.6; }
 }
+
+
+/* v8.6 - bande des domaines : moins haute */
+.mission-band { padding: clamp(36px, 3.2vw, 46px) 0 clamp(36px, 3vw, 44px); }
+.mission-band .domaine-board { margin-top: clamp(18px, 2.2vw, 32px); }
