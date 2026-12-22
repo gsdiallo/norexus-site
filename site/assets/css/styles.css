@@ -1165,6 +1165,34 @@ h4 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.01em; margi
 .case-card__result div { font-size: 0.76rem; color: var(--muted); }
 .case-card__result strong { display: block; font-family: var(--font-display); font-size: 1.45rem; color: var(--ink); letter-spacing: -0.02em; }
 
+/* Page band — photo d'ouverture des pages intérieures */
+.page-band {
+  position: relative;
+  background: var(--sand);
+  overflow: hidden;
+}
+.page-band img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 35vw, 510px);
+  object-fit: cover;
+  object-position: center;
+}
+.page-band::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 38%;
+  background: linear-gradient(180deg, rgba(247,245,239,0) 0%, rgba(247,245,239,.20) 42%, rgba(247,245,239,.66) 78%, var(--sand) 100%);
+  pointer-events: none;
+}
+.page-band + .page-hero { padding-top: clamp(28px, 3.6vw, 52px); }
+@media (max-width: 760px) {
+  .page-band img { height: clamp(170px, 52vw, 300px); }
+  .page-band::after { height: 40%; }
+  .page-band + .page-hero { padding-top: 26px; }
+}
+
 /* Page hero */
 .page-hero {
   position: relative;
