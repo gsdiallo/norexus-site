@@ -3807,3 +3807,12 @@ h2 { line-height: 1.06; }
   .nav__link::after { left: 8px; right: 8px; }
 }
 
+/* ===== v8.16 — Bande de navigation : bleu un peu plus soutenu ===== */
+.site-header {
+  background: rgba(220, 233, 244, 0.94);
+}
+.site-header.is-scrolled {
+  background: rgba(220, 233, 244, 0.98);
+  border-bottom-color: #c4d6e6;
+}
+
