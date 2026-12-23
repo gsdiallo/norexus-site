@@ -3835,3 +3835,43 @@ h2 { line-height: 1.06; }
 .site-header .menu-toggle { color: var(--sand); border-color: rgba(247, 245, 239, 0.42); }
 .site-header .menu-toggle:hover { border-color: var(--ochre-soft); }
 
+/* ===== v8.18 — Finition : le bouton « Diagnostic flash » de l'en-tête passe en verre clair ===== */
+.site-header .header__actions .btn--primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.66);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(247, 245, 239, 0.54) 46%, rgba(247, 245, 239, 0.38) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%) brightness(1.05);
+  backdrop-filter: blur(18px) saturate(175%) brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 28px -8px rgba(4, 26, 46, 0.42),
+    0 2px 5px rgba(4, 26, 46, 0.18);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.site-header .header__actions .btn--primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(88% 150% at 10% -24%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 46%);
+}
+.site-header .header__actions .btn--primary:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(247, 245, 239, 0.68) 46%, rgba(247, 245, 239, 0.54) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.34),
+    0 16px 36px -8px rgba(4, 26, 46, 0.5),
+    0 0 26px -4px rgba(255, 255, 255, 0.35);
+}
+
