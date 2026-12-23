@@ -3780,3 +3780,30 @@ h2 { line-height: 1.06; }
   border-bottom-color: #d8e4ef;
 }
 
+/* ===== v8.15 — Trait cuivre sous l'entrée du menu survolée (et ouverte au clavier) ===== */
+.nav__link { position: relative; }
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ochre);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s var(--ease);
+  pointer-events: none;
+}
+.nav__link:hover::after,
+.nav__link:focus-visible::after,
+.nav__item:hover > .nav__link::after,
+.nav__item:focus-within > .nav__link::after,
+.nav__item.is-open > .nav__link::after {
+  transform: scaleX(1);
+}
+@media (max-width: 1180px) {
+  .nav__link::after { left: 8px; right: 8px; }
+}
+
