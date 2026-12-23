@@ -3771,3 +3771,12 @@ h2 { line-height: 1.06; }
   .hero--ez { min-height: 0; }
 }
 
+/* ===== v8.14 — En-tête de navigation sur un fond bleu très léger ===== */
+.site-header {
+  background: rgba(237, 244, 249, 0.91);
+}
+.site-header.is-scrolled {
+  background: rgba(237, 244, 249, 0.97);
+  border-bottom-color: #d8e4ef;
+}
+
