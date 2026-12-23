@@ -3700,3 +3700,16 @@ h2 { line-height: 1.06; }
   .section--ink .btn--light { background: rgba(247, 245, 239, 0.94); }
   .section--ink .btn--outline-light { background: rgba(255, 255, 255, 0.08); }
 }
+
+/* ===== v8.11 — Logo d'en-tête liquid glass bleu nuit, sur fond transparent ===== */
+.brand__logo--liquid {
+  height: 70px;
+  width: auto;
+  max-width: none;
+  margin: -2px 0;
+  filter: drop-shadow(0 2px 2px rgba(8, 47, 80, .18)) drop-shadow(0 8px 11px rgba(8, 47, 80, .16));
+}
+@media (max-width: 760px) {
+  .brand__logo--liquid { height: 52px; margin: 0; }
+}
+
