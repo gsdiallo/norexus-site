@@ -3960,3 +3960,19 @@ h2 { line-height: 1.06; }
 .site-header .nav .nav__item:focus-within > .nav__link,
 .site-header .nav .nav__link[aria-current="page"] { color: #ffffff; }
 .site-header .nav .nav__link[aria-current="page"]::after { transform: scaleX(1); }
+
+
+/* ===== v11.1 — Héro : typographie et film agrandis (plus de presence) ===== */
+@media (min-width: 1180px) {
+  .hero--ez .hero__grid.shell { max-width: 1400px; gap: 24px; }
+  .hero--ez h1 { font-size: clamp(3rem, 4.6vw, 4.2rem); line-height: 1.0; letter-spacing: -0.018em; margin-bottom: 26px; }
+  .hero--ez .hero__chip { font-size: .8rem; padding: 8px 16px; margin-bottom: 22px; letter-spacing: .15em; }
+  .hero--ez .hero__sub { font-size: clamp(1.08rem, 1.25vw, 1.24rem); line-height: 1.58; max-width: 58ch; margin-bottom: 16px; }
+  .hero--ez .hero__micro { font-size: .86rem; line-height: 1.45; }
+  .hero--ez .hero__cta { gap: 10px; margin-bottom: 28px; }
+  .hero--ez .hero__cta .btn { font-size: .97rem; }
+  .hero--ez .hero__cta .btn--light { padding: 16px 26px; }
+  .hero--ez .hero-film__play-text strong { font-size: .9rem; }
+  .hero--ez .hero-film__play-text small { font-size: .7rem; }
+  .hero--ez .hero-film__kicker, .hero--ez .hero-film__title { font-size: .68rem; }
+}
