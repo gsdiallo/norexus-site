@@ -121,11 +121,12 @@
         <h3 style="font-size:1.5rem">Demander un créneau</h3>
         <p style="color:var(--muted);font-size:.9rem;margin-bottom:20px">Nous proposons quelques créneaux par semaine. Remplissez ce formulaire : nous confirmons sous deux jours ouvrés.</p>
         
-<form class="form" data-form action="envoi.php" method="post" novalidate>
+<form class="form" data-form action="https://sendm8.com/f/contact@nourexus.com" method="post" novalidate>
   <input type="hidden" name="lang" value="fr">
+  <input type="hidden" name="_subject" value="NOUREXUS — Nouvelle demande depuis le site">
   <div class="hp" aria-hidden="true">
     <label for="site">Site</label>
-    <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+    <input id="site" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
   </div>
   <div class="form-row">
     <div class="field">
@@ -274,6 +275,6 @@
 </footer>
 <button class="to-top" type="button" data-to-top aria-label="Revenir en haut de la page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
 
-<script src="assets/js/main.js?v=9.0" defer></script>
+<script src="assets/js/main.js?v=10.2" defer></script>
 </body>
 </html>

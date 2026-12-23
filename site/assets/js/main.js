@@ -188,6 +188,8 @@
     var success = form.querySelector(".form__success");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var honeypot = form.querySelector('[name="_gotcha"]');
+      if (honeypot && honeypot.value.trim() !== "") { return; }
       var valid = true;
       form.querySelectorAll("[required]").forEach(function (input) {
         var field = input.closest(".field") || input.closest(".check");
@@ -252,7 +254,8 @@
             }
             rearm();
           } else {
-            var message = (res.charge && res.charge.error) || "L'envoi n'a pas abouti.";
+            var detail = res.charge && res.charge.error;
+            var message = (typeof detail === "string" ? detail : (detail && detail.message)) || "L'envoi n'a pas abouti.";
             showError(message, "mailto:contact@nourexus.com?subject=" + encodeURIComponent("Demande depuis le site NOUREXUS"));
           }
         })
