@@ -3759,3 +3759,15 @@ h2 { line-height: 1.06; }
   .brand__logo--liquid { height: 33.8px; }
 }
 
+/* ===== v8.13 — Héro français à la même hauteur que l'anglais (plein écran) ; lettrage du logo plus foncé ===== */
+@media (min-width: 761px) {
+  .hero--ez {
+    min-height: calc(100vh - var(--header-h));
+    display: flex;
+    align-items: center;
+  }
+}
+@media (max-width: 760px) {
+  .hero--ez { min-height: 0; }
+}
+
