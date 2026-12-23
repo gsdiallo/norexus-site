@@ -3816,3 +3816,22 @@ h2 { line-height: 1.06; }
   border-bottom-color: #c4d6e6;
 }
 
+/* ===== v8.17 — Nav dans le bleu du ciel du haut de héro, un peu plus foncé ; éléments du menu et logo en blanc ===== */
+.site-header {
+  background: linear-gradient(90deg, #14344e 0%, #22465f 32%, #345a76 58%, #476b86 100%);
+}
+.site-header.is-scrolled {
+  background: linear-gradient(90deg, #12304a 0%, #20425b 32%, #325672 58%, #446783 100%);
+  border-bottom-color: rgba(247, 245, 239, 0.18);
+}
+.site-header .nav--mega .nav__link { color: #f7f5ef; }
+.site-header .nav--mega .nav__link:hover,
+.site-header .nav--mega .nav__item.is-open > .nav__link,
+.site-header .nav--mega .nav__item:hover > .nav__link,
+.site-header .nav--mega .nav__item:focus-within > .nav__link,
+.site-header .nav--mega .nav__link[aria-current="page"] { color: #ffffff; }
+.site-header .nav--mega .nav__link[aria-current="page"]::after { transform: scaleX(1); }
+.site-header .nav__link::after { background: var(--ochre-soft); }
+.site-header .menu-toggle { color: var(--sand); border-color: rgba(247, 245, 239, 0.42); }
+.site-header .menu-toggle:hover { border-color: var(--ochre-soft); }
+
