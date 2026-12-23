@@ -3875,3 +3875,80 @@ h2 { line-height: 1.06; }
     0 0 26px -4px rgba(255, 255, 255, 0.35);
 }
 
+/* ===== v8.19 — Héro : lisibilité renforcée, CTA secondaire allégé, film élargi et commandes hors du cadre ===== */
+
+/* Lisibilité : voile local derrière le bloc texte + dégradé un peu plus dense en bas — la photo reste nette */
+.hero--ez .hero__copy { position: relative; isolation: isolate; }
+.hero--ez .hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: -30px -52px -34px -56px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(68% 80% at 36% 54%, rgba(5, 30, 51, 0.58) 0%, rgba(5, 30, 51, 0.38) 48%, rgba(5, 30, 51, 0) 78%);
+}
+.hero--ez::before {
+  background:
+    radial-gradient(58% 100% at 80% 48%, rgba(8, 47, 80, 0.42) 0%, rgba(8, 47, 80, 0.14) 58%, rgba(8, 47, 80, 0) 80%),
+    linear-gradient(90deg, rgba(6, 37, 63, 0.93) 0%, rgba(6, 37, 63, 0.83) 32%, rgba(6, 37, 63, 0.53) 58%, rgba(6, 37, 63, 0.16) 100%),
+    linear-gradient(180deg, rgba(6, 37, 63, 0.32), rgba(6, 37, 63, 0.64));
+}
+.hero--ez .hero__sub { text-shadow: 0 1px 14px rgba(4, 22, 38, 0.55), 0 0 2px rgba(4, 22, 38, 0.35); }
+.hero--ez .hero__micro { text-shadow: 0 1px 12px rgba(4, 22, 38, 0.6); }
+
+/* Deuxième CTA : simple lien texte souligné — une seule pastille lumineuse reste l'action prioritaire */
+.hero--ez .hero__cta { align-items: center; }
+.hero--ez .hero__cta .btn--ghost {
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sand);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(247, 245, 239, 0.45);
+  text-shadow: 0 1px 10px rgba(4, 22, 38, 0.5);
+}
+.hero--ez .hero__cta .btn--ghost::before { content: none; }
+.hero--ez .hero__cta .btn--ghost:hover {
+  color: #fff;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration-color: var(--ochre-soft);
+  transform: translateY(-1px);
+}
+
+/* Le bloc remonte un peu et la vidéo gagne en largeur */
+@media (min-width: 1025px) {
+  .hero--ez { padding-top: clamp(56px, 5.4vw, 78px); padding-bottom: clamp(120px, 12.4vw, 180px); }
+}
+@media (min-width: 1180px) {
+  .hero--ez .hero__grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
+}
+
+/* Commandes du film sous l'image : badge et bouton ne recouvrent plus le texte du film */
+.hero-film__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; margin-top: 16px; padding: 0 4px; }
+.hero-film__foot .hero-film__play {
+  position: static; left: auto; bottom: auto;
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(6, 37, 63, 0.58);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -8px rgba(4, 22, 38, 0.5);
+}
+.hero-film__foot .hero-film__play:hover,
+.hero-film__foot .hero-film__play:focus-visible { background: rgba(6, 37, 63, 0.86); border-color: var(--ochre-soft); }
+.hero-film__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.hero-film__kicker { font-family: var(--font-sans); font-size: .64rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre-soft); }
+.hero-film__title { font-family: var(--font-sans); font-size: .64rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(247, 245, 239, .68); }
+
+@media (max-width: 760px) {
+  .hero--ez .hero__copy::before { inset: -22px -20px -26px -20px; background: radial-gradient(72% 78% at 50% 52%, rgba(5, 30, 51, 0.56) 0%, rgba(5, 30, 51, 0.36) 50%, rgba(5, 30, 51, 0) 80%); }
+  .hero-film__meta { align-items: flex-start; text-align: left; }
+}
+
