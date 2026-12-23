@@ -1,4 +1,4 @@
-/* NOREXUS charte v4.0 — Montserrat (titres) + Source Sans 3 (texte) — auto-hébergées */
+/* NOUREXUS charte v4.0 — Montserrat (titres) + Source Sans 3 (texte) — auto-hébergées */
 @font-face { font-family: 'Montserrat'; font-style: italic; font-weight: 400; font-display: swap; src: url('../fonts/Montserrat-Italic.woff2') format('woff2'); }
 @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/Montserrat-Regular.woff2') format('woff2'); }
 @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/Montserrat-SemiBold.woff2') format('woff2'); }
@@ -8,10 +8,10 @@
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/SourceSans3-SemiBold.woff2') format('woff2'); }
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/SourceSans3-Bold.woff2') format('woff2'); }
 
-/* NOREXUS charte v5.0 — Cormorant Garamond (grands titres editoriaux) */
+/* NOUREXUS charte v5.0 — Cormorant Garamond (grands titres editoriaux) */
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/CormorantGaramond-SemiBold.woff2') format('woff2'); }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap; src: url('../fonts/CormorantGaramond-SemiBoldItalic.woff2') format('woff2'); }
 
-/* NOREXUS v8.4 - Kalam (ecriture manuscrite du tableau de post-its) - OFL */
+/* NOUREXUS v8.4 - Kalam (ecriture manuscrite du tableau de post-its) - OFL */
 @font-face { font-family: 'Kalam'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/Kalam-Regular.woff2') format('woff2'); }
 @font-face { font-family: 'Kalam'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/Kalam-Bold.woff2') format('woff2'); }

@@ -1,7 +1,7 @@
 @import url("../fonts/fonts.css?v=8.4");
 
 /* ==========================================================================
-   NOREXUS — Design system
+   NOUREXUS — Design system
    1. Tokens
    2. Reset & base
    3. Layout & utilities
@@ -1964,7 +1964,7 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .form__error a { text-decoration: underline; }
 
 
-/* NOREXUS assistant */
+/* NOUREXUS assistant */
 .gh-assistant {
   position: fixed;
   left: 22px;
@@ -2977,7 +2977,7 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .gh-assistant.is-mini .gh-cap__icon { display: none !important; }
 .gh-assistant.is-mini .gh-launcher { box-shadow: 0 16px 34px rgba(8, 47, 80, .46) !important; }
 
-/* ===== NOREXUS Digit 360 ===== */
+/* ===== NOUREXUS Digit 360 ===== */
 .section--dark { background: #06253f; color: var(--sand, #f7f5ef); }
 .d360-eyebrow { margin: 0 0 14px; font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--ochre-soft, #d49a70); }
 .d360-lead { margin: 0 0 16px; max-width: 58ch; font-size: 1.02rem; line-height: 1.65; color: rgba(247, 245, 239, .76); }
@@ -3180,14 +3180,14 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .hero-film__play:hover { background: rgba(247, 245, 239, .14); }
 .hero-film__play:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 
-/* PALETTE NOREXUS v3.0 — Bleu Nuit & Cuivre (cf. Pack-Charte-NOREXUS) */
+/* PALETTE NOUREXUS v3.0 — Bleu Nuit & Cuivre (cf. Pack-Charte-NOUREXUS) */
 
-/* NOREXUS — logo complet avec signature manuscrite dans le pied de page */
+/* NOUREXUS — logo complet avec signature manuscrite dans le pied de page */
 .footer__signature { display: inline-block; }
 .footer__full-logo { width: clamp(168px, 17vw, 205px); height: auto; display: block; background: transparent !important; }
 
 
-/* Plaque 3D — logo NOREXUS fixé sur l'en-tête (4 pointes cuivre) */
+/* Plaque 3D — logo NOUREXUS fixé sur l'en-tête (4 pointes cuivre) */
 .brand__logo--plaque { height: 76px; width: auto; max-width: none; margin: -4px 0; filter: drop-shadow(0 5px 7px rgba(8, 47, 80, .22)); }
 @media (max-width: 760px) {
   .brand__logo--plaque { height: 54px; margin: 0; }
@@ -3283,7 +3283,7 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .nav--mega .mega .mega__dot svg { width: 20px; height: 20px; }
 
 
-/* ===== v7.6 — NOREXUS v5.0 : Cormorant Garamond pour les grands titres editoriaux, Montserrat pour le secondaire et les chiffres ===== */
+/* ===== v7.6 — NOUREXUS v5.0 : Cormorant Garamond pour les grands titres editoriaux, Montserrat pour le secondaire et les chiffres ===== */
 h1, h2 { font-family: var(--font-editorial); font-weight: 600; letter-spacing: -0.008em; }
 h1 { line-height: 1.0; }
 h2 { line-height: 1.06; }
@@ -3952,3 +3952,11 @@ h2 { line-height: 1.06; }
   .hero-film__meta { align-items: flex-start; text-align: left; }
 }
 
+/* ===== v9.0 — le menu anglais (ancien markup .nav) reprend les mêmes couleurs blanches sur la bande bleue ===== */
+.site-header .nav .nav__link { color: #f7f5ef; }
+.site-header .nav .nav__link:hover,
+.site-header .nav .nav__item.is-open > .nav__link,
+.site-header .nav .nav__item:hover > .nav__link,
+.site-header .nav .nav__item:focus-within > .nav__link,
+.site-header .nav .nav__link[aria-current="page"] { color: #ffffff; }
+.site-header .nav .nav__link[aria-current="page"]::after { transform: scaleX(1); }

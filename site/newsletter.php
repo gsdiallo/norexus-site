@@ -1,6 +1,6 @@
 <?php
 /**
- * NOREXUS — inscription à la note trimestrielle (newsletter).
+ * NOUREXUS — inscription à la note trimestrielle (newsletter).
  *
  * À déposer à la racine du site, à côté de index.html, comme envoi.php.
  * Le formulaire envoie : email, consent, lang, site (pot de miel).
@@ -57,7 +57,7 @@ if ($consent === '') {
 
 // ------------------------------------------------------------ anti-flood simple
 $ip  = $_SERVER['REMOTE_ADDR'] ?? '';
-$cle = sys_get_temp_dir() . '/norexus_nl_' . md5($ip);
+$cle = sys_get_temp_dir() . '/nourexus_nl_' . md5($ip);
 if (is_file($cle) && (time() - (int) filemtime($cle)) < 10) {
     repondre(['ok' => false, 'error' => 'Merci de patienter quelques secondes avant de renvoyer.'], 429);
 }
@@ -99,11 +99,11 @@ if (!$deja) {
 
     // prévenir le cabinet (facultatif, silencieux en cas d'échec)
     @mail(
-        'contact@norexus.com',
-        '=?UTF-8?B?' . base64_encode('[Site NOREXUS] Nouvelle inscription à la note') . '?=',
+        'contact@nourexus.com',
+        '=?UTF-8?B?' . base64_encode('[Site NOUREXUS] Nouvelle inscription à la note') . '?=',
         "Nouvelle inscription à la note trimestrielle\n\n" . $email . "\n" . date('d/m/Y H:i') . "\n",
-        "From: NOREXUS <no-reply@norexus.com>\r\nContent-Type: text/plain; charset=UTF-8\r\nMIME-Version: 1.0",
-        '-fno-reply@norexus.com'
+        "From: NOUREXUS <no-reply@nourexus.com>\r\nContent-Type: text/plain; charset=UTF-8\r\nMIME-Version: 1.0",
+        '-fno-reply@nourexus.com'
     );
 }
 
