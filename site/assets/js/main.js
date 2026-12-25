@@ -552,3 +552,145 @@ document.querySelectorAll(".team-modal").forEach(function (d) {
     board.style.removeProperty("--b-rx");
   });
 })();
+
+
+/* --- Confort de lecture & accessibilité (v11.8) --- */
+(function () {
+  var doc = document;
+  var root = doc.documentElement;
+  var KEY = "nrx-a11y";
+  var DEFAULTS = { text: false, contrast: false, reduce: false };
+  var state = {};
+  Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    Object.keys(DEFAULTS).forEach(function (k) { if (saved && typeof saved[k] === "boolean") state[k] = saved[k]; });
+  } catch (e) {}
+  var isEN = (root.lang || "fr").toLowerCase().indexOf("en") === 0;
+  var T = isEN ? {
+    kicker: "READING COMFORT", title: "Adapt the site to your pace.",
+    lead: "Your preferences are saved on this device only.",
+    rows: [
+      ["text", "Larger text", "More generous body text for easier reading.", "Text size"],
+      ["contrast", "Increased contrast", "Higher-contrast text and borders.", "Contrast"],
+      ["reduce", "Reduce animations", "Removes motion and transitions.", "Animations"]
+    ],
+    reset: "Reset", foot: "The site also respects your system’s “reduce motion” setting.",
+    close: "Close reading preferences", on: "on", off: "off"
+  } : {
+    kicker: "CONFORT DE LECTURE", title: "Adaptez le site à votre rythme.",
+    lead: "Vos préférences sont enregistrées sur cet appareil uniquement.",
+    rows: [
+      ["text", "Texte plus grand", "Un corps de texte plus généreux pour faciliter la lecture.", "Taille du texte"],
+      ["contrast", "Contraste renforcé", "Des textes et des bordures plus contrastés.", "Contraste"],
+      ["reduce", "Réduire les animations", "Supprime les mouvements et les transitions.", "Animations"]
+    ],
+    reset: "Réinitialiser", foot: "Le site respecte aussi le réglage « réduire les animations » de votre système.",
+    close: "Fermer les préférences de lecture", on: "activé", off: "désactivé"
+  };
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function announce(msg) { var live = doc.getElementById("read-live"); if (live) live.textContent = msg; }
+
+  function apply() {
+    root.classList.toggle("a11y-text", !!state.text);
+    root.classList.toggle("a11y-contrast", !!state.contrast);
+    root.classList.toggle("a11y-reduce", !!state.reduce);
+    doc.querySelectorAll("[data-read-key]").forEach(function (b) {
+      b.setAttribute("aria-checked", String(!!state[b.getAttribute("data-read-key")]));
+    });
+    var vids = doc.querySelectorAll("video");
+    if (state.reduce) {
+      Array.prototype.forEach.call(vids, function (v) {
+        if (!v.paused) { v.dataset.nrxWasPlaying = "1"; try { v.pause(); } catch (e) {} }
+      });
+    } else {
+      Array.prototype.forEach.call(doc.querySelectorAll("video[data-film-inline][data-nrx-was-playing]"), function (v) {
+        delete v.dataset.nrxWasPlaying;
+        try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+      });
+    }
+  }
+
+  function readState() {
+    Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      Object.keys(DEFAULTS).forEach(function (k) { if (s && typeof s[k] === "boolean") state[k] = s[k]; });
+    } catch (e) {}
+  }
+
+  var panel = doc.createElement("dialog");
+  panel.id = "read-panel";
+  panel.className = "read-panel";
+  panel.setAttribute("aria-labelledby", "read-title");
+  panel.setAttribute("aria-describedby", "read-lead");
+  function rowHTML(item) {
+    return '<div class="read-row"><div><strong id="rl-' + item[0] + '">' + item[1] + '</strong>' +
+      '<p id="rd-' + item[0] + '">' + item[2] + '</p></div>' +
+      '<button type="button" class="read-switch" role="switch" aria-checked="false" aria-labelledby="rl-' + item[0] +
+      '" aria-describedby="rd-' + item[0] + '" aria-label="' + item[3] + '" data-read-key="' + item[0] + '"></button></div>';
+  }
+  panel.innerHTML = '<div class="read-panel__inner">' +
+    '<button type="button" class="read-panel__close" data-a11y-close aria-label="' + T.close + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+    '<p class="read-panel__kicker">' + T.kicker + '</p>' +
+    '<h2 id="read-title">' + T.title + '</h2>' +
+    '<p class="read-panel__lead" id="read-lead">' + T.lead + '</p>' +
+    '<div class="read-panel__rows">' + T.rows.map(rowHTML).join("") + '</div>' +
+    '<div class="read-panel__foot"><button type="button" class="btn btn--ghost" data-a11y-reset>' + T.reset + '</button>' +
+    '<p>' + T.foot + '</p></div>' +
+    '<p class="read-panel__live" id="read-live" role="status" aria-live="polite"></p>' +
+    '</div>';
+  doc.body.appendChild(panel);
+
+  var lastOpener = null;
+  function openPanel(btn) {
+    lastOpener = btn || doc.activeElement;
+    apply();
+    if (panel.open) return;
+    if (typeof panel.showModal === "function") {
+      try { panel.showModal(); } catch (e) { panel.setAttribute("open", ""); }
+    } else { panel.setAttribute("open", ""); }
+  }
+  function closePanel() {
+    if (!panel.open) return;
+    if (typeof panel.close === "function") { try { panel.close(); return; } catch (e) {} }
+    panel.removeAttribute("open");
+    if (lastOpener && lastOpener.focus) lastOpener.focus();
+  }
+  doc.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    if (t.closest("[data-a11y-open]")) { e.preventDefault(); openPanel(t.closest("[data-a11y-open]")); return; }
+    if (t.closest("[data-a11y-close]")) { closePanel(); return; }
+    var sw = t.closest("[data-read-key]");
+    if (sw) {
+      var k = sw.getAttribute("data-read-key");
+      if (!(k in DEFAULTS)) return;
+      state[k] = !state[k];
+      save(); apply();
+      var label = T.rows.filter(function (r) { return r[0] === k; })[0][3];
+      announce(label + " : " + (state[k] ? T.on : T.off) + ".");
+      return;
+    }
+    if (t.closest("[data-a11y-reset]")) {
+      Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
+      save(); apply(); announce(T.reset + ".");
+    }
+  });
+  panel.addEventListener("click", function (e) {
+    if (e.target !== panel) return;
+    var r = panel.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePanel();
+  });
+  panel.addEventListener("close", function () {
+    if (lastOpener && lastOpener.focus) lastOpener.focus();
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key !== KEY) return;
+    readState(); apply();
+  });
+
+  apply();
+})();
