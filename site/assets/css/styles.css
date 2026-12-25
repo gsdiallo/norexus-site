@@ -3976,3 +3976,56 @@ h2 { line-height: 1.06; }
   .hero--ez .hero-film__play-text small { font-size: .7rem; }
   .hero--ez .hero-film__kicker, .hero--ez .hero-film__title { font-size: .68rem; }
 }
+
+/* ===== v11.3 — Deux portes d'entrée + contraste cuivre ===== */
+/* Le cuivre #B87345 reste décoratif (filets, pictos, grands aplats sans texte).
+   Dès qu'il porte du texte, on utilise le cuivre profond #96593A (5,09:1 sur ivoire). */
+.btn--ochre { --btn-bg: var(--ochre-deep); --btn-fg: var(--sand); }
+.btn--ochre:hover { --btn-bg: #7d4a2f; }
+.tag--ochre:hover, .tag--ochre.is-active { background: var(--ochre-deep); color: var(--sand); border-color: var(--ochre-deep); }
+.film-modal__close:hover { background: var(--ochre-deep); color: var(--sand); border-color: var(--ochre-deep); }
+.hero-film__play-icon { background: var(--ochre-deep); color: var(--sand); }
+.mega__dot--copper, .nav--mega .mega .mega__dot--copper { background: var(--ochre-deep); color: var(--sand); }
+
+.doors { position: relative; border-bottom: 1px solid var(--line); }
+.doors__head { margin-bottom: clamp(30px, 4vw, 50px); }
+.doors__lead { max-width: 58ch; }
+.doors__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 28px); align-items: stretch; }
+.door { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 3.1vw, 40px); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease); }
+.door::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--ochre-deep); }
+.door--business::before { background: var(--ink); }
+.door:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+.door__top { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.door__icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex: none; background: #f4e8dd; color: var(--ochre-deep); }
+.door--business .door__icon { background: #e7eff5; color: var(--ink); }
+.door__icon svg { width: 23px; height: 23px; }
+.door__kicker { font-family: var(--font-sans); font-size: .70rem; line-height: 1.35; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--ochre-deep); }
+.door--business .door__kicker { color: var(--ink); }
+.door__title { font-family: var(--font-editorial); font-size: clamp(1.85rem, 2.6vw, 2.45rem); line-height: 1.06; letter-spacing: -.005em; font-weight: 600; color: var(--ink); margin: 0 0 16px; }
+.door__text { font-family: var(--font-sans); font-size: 1.03rem; line-height: 1.65; color: #405560; margin: 0 0 24px; }
+.door__links { list-style: none; margin: auto 0 0; padding: 0; border-top: 1px solid var(--line); }
+.door__links li + li { border-top: 1px solid var(--line); }
+.door__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; font-family: var(--font-sans); font-size: .95rem; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; transition: color .25s var(--ease); }
+.door__link > span { display: inline-flex; flex: none; color: var(--ochre-deep); }
+.door__link svg { width: 17px; height: 17px; transition: transform .3s var(--ease); }
+.door__link:hover { color: var(--ochre-deep); }
+.door__link:hover svg { transform: translateX(4px); }
+.door__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.doors__note { margin: clamp(20px, 2.4vw, 28px) 0 0; font-family: var(--font-sans); font-size: .92rem; line-height: 1.55; color: var(--muted); }
+.doors__note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ochre-deep); text-underline-offset: 3px; font-weight: 600; }
+.doors__note a:hover { color: var(--ochre-deep); }
+@media (max-width: 900px) {
+  .doors__grid { grid-template-columns: 1fr; }
+  .door__title { font-size: clamp(1.8rem, 7vw, 2.2rem); }
+}
+@media (max-width: 560px) {
+  .door { padding: 24px 22px; }
+  .door__top { align-items: flex-start; }
+  .door__icon { width: 42px; height: 42px; border-radius: 12px; }
+  .door__kicker { font-size: .66rem; letter-spacing: .11em; }
+  .door__link { font-size: .9rem; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door, .door__link svg { transition: none; }
+  .door:hover { transform: none; }
+}
