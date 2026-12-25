@@ -4033,3 +4033,39 @@ h2 { line-height: 1.06; }
 /* ===== v11.4 — contraste topbar et pied de page (audit axe-core) ===== */
 .topbar__label { opacity: .82; }
 .footer__brand .brand__tag, .footer h4, .footer__bottom { color: rgba(247, 245, 239, .62); }
+
+/* ===== v11.5 — Raby plus discrete (25 %) + bloc « Vous êtes… » compacte ===== */
+.gh-assistant:not(.is-mini) .gh-launcher { zoom: .75; }
+
+.doors.section { padding-block: clamp(24px, 2.4vw, 36px); }
+.doors__head { margin-bottom: 24px; gap: 20px; align-items: center; }
+.doors__head h2 { margin-bottom: 0; font-size: clamp(1.9rem, 2.7vw, 2.55rem); }
+.doors__head > div:first-child { flex: 1 1 520px; }
+.doors__head > div:last-child { flex: 0 1 560px; max-width: 560px; }
+.doors__lead { font-size: .95rem; line-height: 1.5; }
+.doors__grid { gap: 18px; }
+.doors .door { padding: 24px 26px 22px; border-radius: 22px; }
+.door__top { margin-bottom: 12px; gap: 12px; }
+.door__icon { width: 38px; height: 38px; border-radius: 11px; }
+.door__icon svg { width: 19px; height: 19px; }
+.door__kicker { font-size: .65rem; line-height: 1.3; }
+.door__title { font-size: clamp(1.55rem, 2.05vw, 1.95rem); line-height: 1.07; margin-bottom: 10px; }
+.door__text { font-size: .89rem; line-height: 1.5; margin-bottom: 12px; }
+.door__link { padding: 7px 0; font-size: .85rem; }
+.door__link svg { width: 15px; height: 15px; }
+.doors__note { margin-top: 16px; font-size: .82rem; line-height: 1.45; }
+@media (max-width: 900px) {
+  .doors.section { padding-block: 20px; }
+  .doors__head { gap: 14px; margin-bottom: 18px; }
+  .doors__lead { font-size: .92rem; line-height: 1.5; }
+  .doors__grid { gap: 12px; }
+  .doors .door { padding: 16px 18px 14px; border-radius: 20px; }
+  .door__top { margin-bottom: 10px; gap: 10px; }
+  .door__icon { width: 34px; height: 34px; border-radius: 10px; }
+  .door__icon svg { width: 17px; height: 17px; }
+  .door__title { font-size: clamp(1.45rem, 3.2vw, 1.9rem); line-height: 1.08; margin-bottom: 8px; }
+  .door__text { font-size: .86rem; line-height: 1.5; margin-bottom: 10px; }
+  .door__link { padding: 7px 0; font-size: .82rem; }
+  .door__link svg { width: 14px; height: 14px; }
+  .doors__note { margin-top: 12px; font-size: .8rem; }
+}
