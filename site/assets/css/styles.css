@@ -4029,3 +4029,7 @@ h2 { line-height: 1.06; }
   .door, .door__link svg { transition: none; }
   .door:hover { transform: none; }
 }
+
+/* ===== v11.4 — contraste topbar et pied de page (audit axe-core) ===== */
+.topbar__label { opacity: .82; }
+.footer__brand .brand__tag, .footer h4, .footer__bottom { color: rgba(247, 245, 239, .62); }
