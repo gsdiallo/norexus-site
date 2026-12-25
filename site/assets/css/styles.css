@@ -4069,3 +4069,7 @@ h2 { line-height: 1.06; }
   .door__link svg { width: 14px; height: 14px; }
   .doors__note { margin-top: 12px; font-size: .8rem; }
 }
+
+/* ===== v11.7 — WhatsApp dans la barre utilitaire ===== */
+.topbar__wa { width: 14px; height: 14px; flex: 0 0 14px; opacity: .78; display: block; fill: currentColor; }
+@media (max-width: 700px) { .topbar__wa { width: 15px; height: 15px; flex-basis: 15px; } }
