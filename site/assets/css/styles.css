@@ -4034,8 +4034,8 @@ h2 { line-height: 1.06; }
 .topbar__label { opacity: .82; }
 .footer__brand .brand__tag, .footer h4, .footer__bottom { color: rgba(247, 245, 239, .62); }
 
-/* ===== v11.5 — Raby plus discrete (25 %) + bloc « Vous êtes… » compacte ===== */
-.gh-assistant:not(.is-mini) .gh-launcher { zoom: .75; }
+/* ===== v11.5 — Raby plus discrete + bloc « Vous êtes… » compacte ; v11.6 : Raby a 65 % = -35 % ===== */
+.gh-assistant:not(.is-mini) .gh-launcher { zoom: .65; }
 
 .doors.section { padding-block: clamp(24px, 2.4vw, 36px); }
 .doors__head { margin-bottom: 24px; gap: 20px; align-items: center; }
