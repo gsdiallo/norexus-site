@@ -4166,3 +4166,7 @@ html.a11y-reduce .domaine-board__inner, html.a11y-reduce .domaine-board.is-live 
 html.a11y-reduce .brand__logo.is-bounce, html.a11y-reduce .is-intro .nav, html.a11y-reduce .is-intro .hero__copy > .eyebrow, html.a11y-reduce .rb-orbit--a, html.a11y-reduce .gh-assistant .gh-launcher::before { animation: none !important; }
 html.a11y-reduce .hero--full.is-flash .hero__bg { animation: none !important; }
 html.a11y-reduce .gh-flash { display: none !important; }
+
+/* v12.0 — icône WhatsApp de la barre utilitaire */
+.topbar__wa { width: 14px; height: 14px; flex: 0 0 14px; opacity: .78; display: block; fill: currentColor; }
+@media (max-width: 700px) { .topbar__wa { width: 15px; height: 15px; flex-basis: 15px; } }

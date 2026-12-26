@@ -228,7 +228,7 @@
         en: "Localisation Ready is a maturity grid with six dimensions and twenty-four criteria. It shows whether an organisation can receive and manage international funding directly, and what must be strengthened first."
       },
       links: {
-        fr: [["methodes/localisation-ready.html", "Voir Localisation Ready"]],
+        fr: [["methodes/financable.html", "Voir Localisation Ready"]],
         en: [["en/methods/localisation-ready.html", "See Localisation Ready"]]
       }
     },
@@ -236,8 +236,8 @@
       id: "contact",
       kw: ["contact", "email", "e-mail", "telephone", "téléphone", "whatsapp", "adresse", "joindre", "appeler", "phone", "address", "reach"],
       a: {
-        fr: "Écrivez à gsdiallo@nourexus.com ou appelez le +221 33 801 7178. WhatsApp : +221 77 204 3939. Le cabinet est à Dakar, sur rendez-vous. Nous répondons sous deux jours ouvrés.",
-        en: "Write to gsdiallo@nourexus.com or call +221 33 801 7178. WhatsApp: +221 77 204 3939. The firm is in Dakar, by appointment. We reply within two working days."
+        fr: "Écrivez à contact@nourexus.com ou marketing@nourexus.com, ou appelez le +221 33 801 7175. WhatsApp : +221 76 635 9275. Le cabinet est à Dakar, sur rendez-vous. Nous répondons sous deux jours ouvrés.",
+        en: "Write to contact@nourexus.com or marketing@nourexus.com, or call +221 33 801 7175. WhatsApp: +221 76 635 9275. The firm is in Dakar, by appointment. We reply within two working days."
       },
       links: {
         fr: [["contact.html", "Page contact"]],
