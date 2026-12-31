@@ -1312,7 +1312,7 @@ tr:last-child td { border-bottom: 0; }
 .footer__brand .brand__tag { color: rgba(247, 245, 239,0.55); }
 .footer__pitch { margin-top: 22px; font-size: 0.9rem; color: var(--muted-dark); max-width: 34ch; }
 .footer__sig { margin-top: 18px; font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--ochre-soft); }
-.footer h4 { font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247, 245, 239,0.5); margin: 0 0 18px; font-weight: 600; }
+.footer h3 { font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247, 245, 239,0.5); margin: 0 0 18px; font-weight: 600; }
 .footer ul { list-style: none; padding: 0; margin: 0; }
 .footer li { margin: 0 0 10px; }
 .footer a { font-size: 0.86rem; color: rgba(247, 245, 239,0.78); transition: color 0.2s; }
@@ -1414,7 +1414,7 @@ tr:last-child td { border-bottom: 0; }
 /* Sidebar TOC */
 .with-aside { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(30px, 5vw, 64px); align-items: start; }
 .aside-box { position: sticky; top: calc(var(--header-h) + 24px); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-.aside-box h4 { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.aside-box h3 { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .aside-box ul { list-style: none; padding: 0; margin: 0; }
 .aside-box li { border-top: 1px solid var(--line); margin: 0; }
 .aside-box a { display: block; padding: 11px 0; font-size: 0.82rem; }
@@ -3000,7 +3000,7 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .d360-briques { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .d360-briques li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
 .d360-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink, #082f50); color: var(--sand, #f7f5ef); font-size: .78rem; font-weight: 600; }
-.d360-briques h4 { margin: 4px 0 6px; font-family: var(--font-display, Georgia, serif); font-weight: 500; font-size: 1.12rem; line-height: 1.25; color: var(--ink, #082f50); }
+.d360-briques h3 { margin: 4px 0 6px; font-family: var(--font-display, Georgia, serif); font-weight: 500; font-size: 1.12rem; line-height: 1.25; color: var(--ink, #082f50); }
 .d360-briques p { margin: 0; font-size: .88rem; line-height: 1.55; color: #5b6d78; }
 .d360-phases-note { margin: 30px 0 0; font-size: .95rem; color: #5b6d78; }
 .d360-outils__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
@@ -4032,7 +4032,7 @@ h2 { line-height: 1.06; }
 
 /* ===== v11.4 — contraste topbar et pied de page (audit axe-core) ===== */
 .topbar__label { opacity: .82; }
-.footer__brand .brand__tag, .footer h4, .footer__bottom { color: rgba(247, 245, 239, .62); }
+.footer__brand .brand__tag, .footer h3, .footer__bottom { color: rgba(247, 245, 239, .62); }
 
 /* ===== v11.5 — Raby plus discrete + bloc « Vous êtes… » compacte ; v11.6 : Raby a 65 % = -35 % ===== */
 .gh-assistant:not(.is-mini) .gh-launcher { zoom: .65; }
@@ -4170,3 +4170,17 @@ html.a11y-reduce .gh-flash { display: none !important; }
 /* v12.0 — icône WhatsApp de la barre utilitaire */
 .topbar__wa { width: 14px; height: 14px; flex: 0 0 14px; opacity: .78; display: block; fill: currentColor; }
 @media (max-width: 700px) { .topbar__wa { width: 15px; height: 15px; flex-basis: 15px; } }
+
+/* ===== v12.2 — corrections de contraste (audit WCAG 2.2 AA) ===== */
+/* Filigrane du pied de page : grand texte décoratif, seuil 3:1 */
+.footer__word { color: rgba(247, 245, 239, .40); }
+/* Numéro 404 : cuivre foncé sur ivoire (>= 5:1) */
+.error-page .code { color: var(--ochre-deep); }
+/* Badge de formule : blanc sur cuivre foncé (>= 4,5:1) */
+.d360-badge:not(.d360-badge--later) { background: var(--ochre-deep); }
+/* Numéros d'étape sur fond clair */
+.d360-step__n { color: var(--ochre-deep); }
+/* Texte des cartes encre de la page Réalisations */
+.card.card--ink p { color: var(--muted-dark); }
+/* v12.4 — l’avatar Raby n’est plus un bouton sur une image */
+.gh-avatar { cursor: default; }

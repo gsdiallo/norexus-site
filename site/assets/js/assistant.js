@@ -838,15 +838,6 @@
   launcher.addEventListener("click", function () {
     if (panel.classList.contains("is-open")) presentAgain(); else open();
   });
-  if (avatarImg) {
-    avatarImg.addEventListener("click", function () { presentAgain(); });
-    avatarImg.setAttribute("role", "button");
-    avatarImg.setAttribute("tabindex", "0");
-    avatarImg.setAttribute("aria-label", T.title + " — " + T.launcher);
-    avatarImg.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); presentAgain(); }
-    });
-  }
   closeBtn.addEventListener("click", close);
   form.addEventListener("submit", function (e) {
     e.preventDefault();

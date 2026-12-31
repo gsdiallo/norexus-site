@@ -46,7 +46,10 @@
       if (e.target.closest("a")) closeMenu();
     });
     doc.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeMenu();
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        toggle.focus();
+      }
     });
   }
 
@@ -683,6 +686,19 @@ document.querySelectorAll(".team-modal").forEach(function (d) {
     if (e.target !== panel) return;
     var r = panel.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePanel();
+  });
+  panel.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || !panel.open) return;
+    var items = Array.prototype.slice.call(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return !el.disabled && el.getClientRects().length > 0;
+    });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !panel.contains(document.activeElement)) { e.preventDefault(); last.focus(); }
+    } else if (document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
   });
   panel.addEventListener("close", function () {
     if (lastOpener && lastOpener.focus) lastOpener.focus();
